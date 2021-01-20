@@ -59,3 +59,41 @@ There are waaay too many web frameworks to choose from and it's really hard to d
 Most popular server-side web framework should satisfy the requirements above fine (client-side only framework won't work due to the server-client communication requirement). I have previously tested a C++ framework `Wt`. It works well for most of the requirements but fail a little short on supporting client side logic since it tracks most of the states on the server side and doing tricks to manage things on the client side isn't entirely trivial. The basic tool I end up using is `nodejs` mostly because we have other projects using node in the lab (though they are using very different packages). On top of that, we are using `nextjs` to allow writing the server and client side code both in js and in a very similar manner. This is the biggest advantage of writing the server side code in JS.
 
 For the build system, we are using `cmake` just like all of our other projects. Although it doesn't do much to manage the nodejs project, we can still integrate it with the nodejs/npm fairly well and we'll use it to primarily handle the compilation of our C++ extension and also the installation and deployment as a package.
+
+## Directory structure
+
+* `cmake/`
+
+    This is the cmake modules and related files to allow us managing the nodejs/npm project with cmake.
+
+* `addon/`
+
+    This is where our C++ extension locates. Unlike most other directly containing js files that can be run directly, the compilation result will be located in the binary directory of the cmake working directory. We use cmake custom command to set the path to the binary directory for the test server to find thid directory.
+
+* `conf/`
+
+    An example config file for the server. The deployed server will most likely have a config file with different content/paths.
+
+* `public/`
+
+    All the static content used by the client side. Files in this directly will be served directly by the server. Do no put any sensitive information in this directory.
+
+* `tests/`
+
+    Everything that are only used for development and testing. Including unit tests for certain components as well as a test server.
+
+* `components/` and `pages/`
+
+    These are the standard nextjs directories for components and pages. See the nextjs document for more information. This code will be used by both the client and the server.
+
+* `lib/`
+
+    This contains code that can run on both the client and the server, i.e. similar to `components/` and `pages/` although these code do not have any special meaning to `nextjs` and it may or may not be compiled by nextjs/webpack depending on who loads the code. Certain files in this directory, e.g. `api.js` and `crypto.js` contains server/client dispatch to allow the server and the client to use different implementations automatically.
+
+* `server/`
+
+    This contains code that should only be run on the server. This includes code that only makes sense on the server, like the server dispatch logic itself, logics that must be done on the server, like login/authentication, and code that can only be run on the server, like code that talks to the C++ extension or access the database. This is also where the server communicates with different backends via zmq.
+
+* `apis/`
+
+    This is also server-only code but unlike `server/` these are API functions for the client and will be automatically discovered by the server. Due to the nature of the nextjs (which has both server and client side render), these functions may be called both from the client or the server side. The `lib/api.js` module makes sure that the functions in this directory are used directly without any network roundtrip when called from the server side whereas it'll send a network requires to the server to call these functions if the api function is called on the client side.
