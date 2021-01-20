@@ -101,3 +101,5 @@ For the build system, we are using `cmake` just like all of our other projects. 
 ## Subsystems
 
 * [C++ addon](C---Addon)
+
+* [Tests](Tests)
