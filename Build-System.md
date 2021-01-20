@@ -4,9 +4,9 @@ We use `cmake` to manage the compilation and installation of the server. We use 
 * Initialize and update installed packages (thin wrapper around `npm`)
 * [Manage addon](C---Addon)
 * [Setup test environment](Tests)
-* NextJS deployment
+* `Next.js` deployment
 
-    NextJS needs to be "compiled" for deployment out of the development environment. We use a script (`cmake/deploy_next.sh`) to make sure this is built to the directory we want and do on-demand recompilation based on the `git` status. (These settings are set in environment variables which are read  by our `next.config.js` since NextJS does not seem to provide a builtin environment variable for this). Our install command then installs all the necessary js source code, the compiled addon and the compiled/deployed NextJS/webpack result to the target directory.
+    `Next.js` needs to be "compiled" for deployment out of the development environment. We use a script (`cmake/deploy_next.sh`) to make sure this is built to the directory we want and do on-demand recompilation based on the `git` status. (These settings are set in environment variables which are read  by our `next.config.js` since `Next.js` does not seem to provide a builtin environment variable for this). Our install command then installs all the necessary js source code, the compiled addon and the compiled/deployed `Next.js`/webpack result to the target directory.
 
 * DEB Package
 

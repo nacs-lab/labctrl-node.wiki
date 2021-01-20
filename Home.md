@@ -56,7 +56,7 @@ There are waaay too many web frameworks to choose from and it's really hard to d
 
     This is how we'll talk to the backends.
 
-Most popular server-side web framework should satisfy the requirements above fine (client-side only framework won't work due to the server-client communication requirement). I have previously tested a C++ framework `Wt`. It works well for most of the requirements but fail a little short on supporting client side logic since it tracks most of the states on the server side and doing tricks to manage things on the client side isn't entirely trivial. The basic tool I end up using is `nodejs` mostly because we have other projects using node in the lab (though they are using very different packages). On top of that, we are using `nextjs` to allow writing the server and client side code both in js and in a very similar manner. This is the biggest advantage of writing the server side code in JS.
+Most popular server-side web framework should satisfy the requirements above fine (client-side only framework won't work due to the server-client communication requirement). I have previously tested a C++ framework `Wt`. It works well for most of the requirements but fail a little short on supporting client side logic since it tracks most of the states on the server side and doing tricks to manage things on the client side isn't entirely trivial. The basic tool I end up using is `nodejs` mostly because we have other projects using node in the lab (though they are using very different packages). On top of that, we are using `Next.js` to allow writing the server and client side code both in js and in a very similar manner. This is the biggest advantage of writing the server side code in JS.
 
 For the build system, we are using `cmake` just like all of our other projects. Although it doesn't do much to manage the nodejs project, we can still integrate it with the nodejs/npm fairly well and we'll use it to primarily handle the compilation of our C++ extension and also the installation and deployment as a package.
 
@@ -84,11 +84,11 @@ For the build system, we are using `cmake` just like all of our other projects. 
 
 * `components/` and `pages/`
 
-    These are the standard nextjs directories for components and pages. See the nextjs document for more information. This code will be used by both the client and the server.
+    These are the standard `Next.js` directories for components and pages. See the `Next.js` document for more information. This code will be used by both the client and the server.
 
 * `lib/`
 
-    This contains code that can run on both the client and the server, i.e. similar to `components/` and `pages/` although these code do not have any special meaning to `nextjs` and it may or may not be compiled by nextjs/webpack depending on who loads the code. Certain files in this directory, e.g. `api.js` and `crypto.js` contains server/client dispatch to allow the server and the client to use different implementations automatically.
+    This contains code that can run on both the client and the server, i.e. similar to `components/` and `pages/` although these code do not have any special meaning to `Next.js` and it may or may not be compiled by `Next.js`/webpack depending on who loads the code. Certain files in this directory, e.g. `api.js` and `crypto.js` contains server/client dispatch to allow the server and the client to use different implementations automatically.
 
 * `server/`
 
@@ -96,7 +96,7 @@ For the build system, we are using `cmake` just like all of our other projects. 
 
 * `apis/`
 
-    This is also server-only code but unlike `server/` these are API functions for the client and will be automatically discovered by the server. Due to the nature of the nextjs (which has both server and client side render), these functions may be called both from the client or the server side. The `lib/api.js` module makes sure that the functions in this directory are used directly without any network roundtrip when called from the server side whereas it'll send a network requires to the server to call these functions if the api function is called on the client side.
+    This is also server-only code but unlike `server/` these are API functions for the client and will be automatically discovered by the server. Due to the nature of the `Next.js` (which has both server and client side render), these functions may be called both from the client or the server side. The `lib/api.js` module makes sure that the functions in this directory are used directly without any network roundtrip when called from the server side whereas it'll send a network requires to the server to call these functions if the api function is called on the client side.
 
 ## Subsystems
 
