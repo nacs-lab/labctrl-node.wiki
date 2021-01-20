@@ -97,3 +97,7 @@ For the build system, we are using `cmake` just like all of our other projects. 
 * `apis/`
 
     This is also server-only code but unlike `server/` these are API functions for the client and will be automatically discovered by the server. Due to the nature of the nextjs (which has both server and client side render), these functions may be called both from the client or the server side. The `lib/api.js` module makes sure that the functions in this directory are used directly without any network roundtrip when called from the server side whereas it'll send a network requires to the server to call these functions if the api function is called on the client side.
+
+## Subsystems
+
+* [C++ addon](C---Addon)
