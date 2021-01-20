@@ -14,7 +14,7 @@ We run the experiments from the control computer which talks to various backends
 
 3. Works for more than just the FPGA backend
 
-    We should be able to connect to different backends using a similar protocol with how the main control computer talks to each backends. Some changes/additions to the protocol might be necessary in order to display the current status of each backends.
+    We should be able to connect to different backends using a similar protocol with how the main control computer talks to each backends. Some changes/additions to the protocol might be necessary in order to display the current status of each backends. This also means that this web server doesn't have to and shouldn't be running on the FPGA board. Instead, we can run it on a separate linux server in the lab.
 
 4. Allow setting value in an overwrite and non-overwrite way more consistently
 
