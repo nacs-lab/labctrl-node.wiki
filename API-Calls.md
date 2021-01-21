@@ -27,7 +27,8 @@ module.exports = (process.browser ? require('client_module') : require('server_m
 This makes sure the client and the server module are only ever being loaded
 on the client or server side respectively.
 (Note that we use this trick not only for the API calls but also for other functions
-that needs a different version on the client vs server, e.g. crypto/hash functions).
+that needs a different version on the client vs server,
+e.g. [crypto/hash functions](lib-Miscellaneous#crypto-functions)).
 We additionally configure webpack to not look into the server module
 by putting them in `server/` and treating everything there as external modules
 that are not to be translated. We also force the module to be loaded as `null`
