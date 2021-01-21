@@ -111,3 +111,67 @@ For the build system, we are using `cmake` just like all of our other projects. 
 * [API calls](API-Calls)
 
 * [`lib` miscellaneous](lib-Miscellaneous)
+
+### WIP document
+
+* Admin
+
+    `apis/all_users.js`
+    `apis/set_flags.js`
+    `pages/admin.js`
+
+* User Profile
+
+    `apis/change_password.js`
+    `apis/user.js`
+    `components/ChangePassword.js`
+    `pages/change-password.js`
+    `pages/profile.js`
+
+* Email Token
+
+    `apis/check_token.js`
+    `apis/invite.js`
+    `apis/register.js`
+    `apis/request_approval.js`
+    `apis/reset_password.js`
+    `pages/lost-password.js`
+    `pages/register.js`
+    `pages/verify.js`
+
+* User Session/Login
+
+    `apis/login.js`
+    `apis/logout.js`
+    `components/CheckAnonymous.js`
+    `components/CheckLogin.js`
+    `components/Login.js`
+    `pages/index.js`
+    `pages/login.js`
+    `server/user.js`
+    `server/user_session.js`
+
+* Global Context
+
+    `components/Global.js`
+
+* Misc component
+
+    `components/RedirectIn.js`
+
+* Page structure
+
+    `components/NotifyMenu.js`
+    `components/Wrapper.js`
+    `pages/_app.js`
+    `pages/_document.js`
+
+* Server
+
+    `server/server.js`
+    `index.js`
+    `next.config.js`
+
+* Zynq Backend
+
+    `server/zynq.js`
