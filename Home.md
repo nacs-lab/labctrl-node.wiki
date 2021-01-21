@@ -88,7 +88,7 @@ For the build system, we are using `cmake` just like all of our other projects. 
 
 * `lib/`
 
-    This contains code that can run on both the client and the server, i.e. similar to `components/` and `pages/` although these code do not have any special meaning to `Next.js` and it may or may not be compiled by `Next.js`/webpack depending on who loads the code. Certain files in this directory, e.g. `api.js` and `crypto.js` contains server/client dispatch to allow the server and the client to use different implementations automatically.
+    This contains code that can run on both the client and the server (also includes some library functions that run only on the server or client), i.e. similar to `components/` and `pages/` although these code do not have any special meaning to `Next.js` and it may or may not be compiled by `Next.js`/webpack depending on who loads the code. Certain files in this directory, e.g. `api.js` and `crypto.js` contains server/client dispatch to allow the server and the client to use different implementations automatically.
 
 * `server/`
 
@@ -109,3 +109,5 @@ For the build system, we are using `cmake` just like all of our other projects. 
 * [Server miscellaneous](Server-Miscellaneous)
 
 * [API calls](API-Calls)
+
+* [`lib` miscellaneous](lib-Miscellaneous)
