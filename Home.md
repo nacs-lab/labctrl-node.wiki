@@ -107,3 +107,5 @@ For the build system, we are using `cmake` just like all of our other projects. 
 * [Build system](Build-System)
 
 * [Server miscellaneous](Server-Miscellaneous)
+
+* [API calls](API-Calls)
