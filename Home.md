@@ -175,3 +175,7 @@ For the build system, we are using `cmake` just like all of our other projects. 
 * Zynq Backend
 
     `server/zynq.js`
+
+## [UI tests](UI-Tests)
+
+See the linked page for the tests that requires interaction.
