@@ -17,4 +17,6 @@ For reading formatted binary data and to wrap ZMQ's API to allow multiple async 
 ## DB utilities
 
 Wrap around the DB interface to have a more convinient (dynamically scoped) transaction API.
-
+We use the `cls-hooked` package to support implicitly passing the transaction around.
+Compared to the original `continuation-local-storage` this works with the `async`
+API of the database.
