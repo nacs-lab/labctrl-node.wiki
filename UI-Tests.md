@@ -64,3 +64,55 @@ Because of this, some tests needs to be done manually by checking the UI in a br
        and the email address and choose password fields
        should be forwarded back to the login page,
        the content of the reset password field should be discarded.
+
+    4. The top right should show an "anonymous" icon.
+       Clicking on the icon should show a menu with login and register options.
+       Clicking on them should go to the corresponding pages
+       (note that these do not have the auto fill like the link
+       on the login/register/reset password directly).
+
+* Login with normal user
+
+    * Try to login using the email `user1@nigrp.org` and a wrong password.
+
+        The error should **NOT** say if the email is correct.
+        The message should be exactly the same as the one when a wrong email address is used.
+        This is a security feature to not leak valid account email addresses.
+
+    * Login using the email `user1@nigrp.org` and the correct password.
+
+        The avatar at the top right corner should change
+        and the clicking it should bring up a menu with the user info,
+        a profile and a logout button.
+        Clicking on the big avatar should go to the gravatar page.
+        The profile button page should go to the profile page
+        (open in new tab/page should work) showing the email address (gray out),
+        a change password link and that the account is approved.
+
+    * Changing the password by clicking on the change password button.
+
+        The error cases to be tested are listed below.
+        If more than one error condition happens,
+        it is OK as long as one error is being reported.
+
+        1. Wrong old password
+        2. Empty new password
+        3. New password too short
+        4. New and repeat password mismatch
+
+        Changing the password correctly should lead to a redirection
+        back to the profile page in 5 seconds.
+        The link on the redirection page should work both for normal clicking
+        and for opening in new tab/window.
+
+    * Trying to access the `/login`, `/register` and `/lost-password` path
+      should lead to a redirection page showing currently logged in email address
+      and back to the home page in 5 seconds.
+      The link on the redirection page should work both for normal clicking
+      and for opening in new tab/window.
+
+    * Opening the page in a different browser tab should show logging in as the correct user.
+
+    * Clicking the logout button in the top right drop down menu should log the user out
+      from the current browser session (and other sessions on refresh)
+      and go back to the home page with the login screen.
