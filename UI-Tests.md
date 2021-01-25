@@ -3,10 +3,25 @@ Because of this, some tests needs to be done manually by checking the UI in a br
 
 ## Test setup
 
-> TODO: more setup will be needed for user account testing and backend testing.
+> TODO: more setup will be needed for backend testing.
 
-Run `make test-server` which should start the test server.
-The front page is accessible at http://localhost:8000 .
+* Create test accounts
+
+    The `tests/recreate_testuser.js` scripts can create the initial accounts
+    that are useful for testing. The `make recreate-testuser` target can run this script
+    using the correct setting so that the result can be directly loaded by the test server.
+
+    The script creates two account, both with the password `abcdef123456`
+    and both will be approved and verified.
+    One account will use the dummy email address `admin@nigrp.org`
+    and will be an administrator account.
+    The second is a normal account using the email address `admin@nigrp.org`.
+    The database entry for the two users will be printed by the script.
+
+* Start the server
+
+    Run `make test-server` which should start the test server.
+    The front page is accessible at http://localhost:8000 .
 
 ## Tests
 
