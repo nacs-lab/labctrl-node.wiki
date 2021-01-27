@@ -15,7 +15,7 @@ without having the caller doing anything special.
 no matter where the code runs.)
 
 The main challenge for this is that since webpack automatically loads/translates/compiles
-all code used by each page, we have to prevent it from grabing server-only code
+all code used by each page, we have to prevent it from grabbing server-only code
 that is impossible to run on the client side (e.g. it's accessing local file/database
 or calling a C library). Webpack provides an escape hatch for this
 which is to hide the `require` call behind a `process.browser` branch,
@@ -36,7 +36,7 @@ on the client side to detect any possible errors.
 
 The actual server API call interface is implemented
 by passing the arguments and results as objects.
-When calling from the server, the areguments and results
+When calling from the server, the arguments and results
 are passed between the caller and the real API implementation directly
 whereas a caller from the client will pass the objects between the server and client
 via JSON string using a POST request on the `/api` path.
